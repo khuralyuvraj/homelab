@@ -2,8 +2,8 @@
 
 sudo cp .ufw/* /etc/ufw/applications.d
 
-#add to .zshrc to easily delete or reinstate the ufw rules with `ufw-hs delete`|`ufw-hs`
-ufw-hs() {
+#add to .zshrc to easily delete or reinstate the ufw rules with `homelab-ufw delete`|`homelab-ufw`
+homelab-ufw() {
   action="$1"
   target_ip="192.168.1.0/24"
   tunnel_ip="10.0.0.1"
