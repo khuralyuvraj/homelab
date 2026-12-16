@@ -17,7 +17,6 @@ services:
       - ./data:/data
       - ./music:/music:ro
 
-
 networks:
   shared:
     name: shared
