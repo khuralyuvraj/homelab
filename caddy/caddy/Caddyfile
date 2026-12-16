@@ -1,0 +1,15 @@
+{
+    local_certs
+}
+
+music.hs.internal {
+    reverse_proxy 10.0.0.2:4533
+}
+
+dns.hs.internal {
+    reverse_proxy 192.168.1.2:5380
+}
+
+vault.hs.internal {
+    reverse_proxy 10.0.0.4:80
+}

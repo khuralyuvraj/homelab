@@ -1,0 +1,20 @@
+services:
+  cloudflared:
+    container_name: cloudflared
+    hostname: cloudflared
+    image: cloudflare/cloudflared:latest
+
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    
+    networks:
+      shared:
+        ipv4_address: 10.0.0.1
+
+    environment:
+      TUNNEL_TOKEN: ${TOKEN}
+    
+networks:
+  shared:
+    name: shared
+    external: true

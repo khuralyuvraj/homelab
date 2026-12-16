@@ -1,0 +1,30 @@
+services:
+  caddy:
+    container_name: caddy
+    hostname: caddy
+    image: caddy:latest
+    
+    restart: unless-stopped
+
+    networks:
+      shared:
+        ipv4_address: 10.0.0.2
+    
+    ports:
+      - 80:80/tcp
+      - 443:443/tcp
+      - 443:443/udp
+    
+    volumes:
+      - ./caddy:/etc/caddy
+      - ./data:/data
+      - ./config:/config
+
+networks:
+  shared:
+    name: shared
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.0.0/24
+          gateway: 10.0.0.254

@@ -1,0 +1,25 @@
+services:
+  vaultwarden:
+    container_name: vaultwarden
+    hostname: vaultwarden
+    image: vaultwarden/server:latest
+
+    restart: unless-stopped
+
+    networks:
+      shared:
+        ipv4_address: 10.0.0.4
+
+    environment:
+      DOMAIN: "https://vault.hs.internal"
+
+    ports:
+      - 8000:80
+
+    volumes:
+      - ./data/:/data/
+
+networks:
+  shared:
+    name: shared
+    external: true

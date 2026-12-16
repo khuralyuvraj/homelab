@@ -1,0 +1,21 @@
+services:
+  dns-server:
+    container_name: technitium
+    hostname: technitium
+    image: technitium/dns-server:latest
+
+    restart: unless-stopped
+    network_mode: host
+
+    environment:
+      - DNS_SERVER_DOMAIN=dns.hs.internal
+      - DNS_SERVER_BLOCK_LIST_URLS=https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/fakenews-gambling-porn/hosts,https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/tif-onlydomains.txt,https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro-onlydomains.txt
+      - DNS_SERVER_FORWARDERS=9.9.9.9:853,149.112.112.112:853
+      - DNS_SERVER_FORWARDER_PROTOCOL=Tls
+      - DNS_SERVER_LOG_USING_LOCAL_TIME=true
+      - DNS_SERVER_LOG_FOLDER_PATH=/var/log/dns
+      - DNS_SERVER_LOG_MAX_LOG_FILE_DAYS=7
+      - TZ=Etc/GMT+5
+    
+    volumes:
+      - ./config:/etc/dns
